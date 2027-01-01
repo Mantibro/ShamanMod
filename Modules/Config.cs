@@ -5,9 +5,12 @@ namespace ShamanMod.Modules
 {
     public static class Config
     {
+        internal static ConfigEntry<bool> CreditAcolyteHits;
+
         public static void ReadConfig()
         {
-
+            CreditAcolyteHits = ShamanPlugin.instance.Config.Bind("Minions", "Credit hits to Shaman", true,
+                "Credit enemy damage, hit effects and kills from Shaman summons to their living owner. Host setting.");
         }
 
         // this helper automatically makes config entries for disabling survivors

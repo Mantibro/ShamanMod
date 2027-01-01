@@ -70,6 +70,7 @@ namespace ShamanMod
             On.RoR2.CharacterBody.RecalculateStats += CharacterBody_RecalculateStats;
             On.RoR2.CharacterBody.FixedUpdate += CharacterBody_FixedUpdate;
             On.RoR2.CharacterBody.Start += CharacterBody_Start;
+            new HarmonyLib.Harmony(MODUID).PatchAll(typeof(Modules.AcolyteCredit));
         }
 
         private void CharacterBody_RecalculateStats(On.RoR2.CharacterBody.orig_RecalculateStats orig, CharacterBody self)
