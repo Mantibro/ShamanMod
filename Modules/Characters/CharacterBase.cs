@@ -21,7 +21,7 @@ namespace ShamanMod.Modules.Characters
         public virtual GameObject bodyPrefab { get; set; }
         public virtual CharacterBody prefabCharacterBody { get; set; }
         public virtual CharacterModel prefabCharacterModel { get; set; }
-        public string fullBodyName => prefabBodyName + "Body";
+        public string fullBodyName => bodyInfo.bodyName;
 
         public virtual void Initialize()
         {
@@ -47,7 +47,7 @@ namespace ShamanMod.Modules.Characters
 
         protected virtual void InitializeCharacterBodyAndModel()
         {
-            bodyPrefab = Modules.Prefabs.CreateBodyPrefab(prefabBodyName + "Body", "mdl" + prefabBodyName, bodyInfo);
+            bodyPrefab = Modules.Prefabs.CreateBodyPrefab(fullBodyName, "mdl" + prefabBodyName, bodyInfo);
             prefabCharacterBody = bodyPrefab.GetComponent<CharacterBody>();
             InitializeCharacterModel();
         }

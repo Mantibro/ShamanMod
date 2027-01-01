@@ -1,5 +1,6 @@
 ﻿using BepInEx;
 using ShamanMod.Modules.Survivors;
+using R2API;
 using R2API.Utils;
 using RoR2;
 using System.Collections.Generic;
@@ -15,6 +16,7 @@ using UnityEngine.Networking;
 namespace ShamanMod
 {
     [BepInDependency("com.bepis.r2api", BepInDependency.DependencyFlags.HardDependency)]
+    [BepInDependency(RecalculateStatsAPI.PluginGUID)]
     [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.EveryoneNeedSameModVersion)]
     [BepInPlugin(MODUID, MODNAME, MODVERSION)]
     [R2APISubmoduleDependency(new string[]
@@ -32,7 +34,7 @@ namespace ShamanMod
         //   this shouldn't even have to be said
         public const string MODUID = "com.manti.ShamanMod";
         public const string MODNAME = "ShamanMod";
-        public const string MODVERSION = "1.1.1";
+        public const string MODVERSION = "1.2.1";
 
         // a prefix for name tokens to prevent conflicts- please capitalize all name tokens for convention
         public const string DEVELOPER_PREFIX = "MANTI";
@@ -67,34 +69,32 @@ namespace ShamanMod
         private void Hook()
         {
             // run hooks here, disabling one is as simple as commenting out the line
-            On.RoR2.CharacterBody.RecalculateStats += CharacterBody_RecalculateStats;
+            RecalculateStatsAPI.GetStatCoefficients += ApplyShamanBuffStats;
             On.RoR2.CharacterBody.FixedUpdate += CharacterBody_FixedUpdate;
             On.RoR2.CharacterBody.Start += CharacterBody_Start;
         }
 
-        private void CharacterBody_RecalculateStats(On.RoR2.CharacterBody.orig_RecalculateStats orig, CharacterBody self)
+        private static void ApplyShamanBuffStats(CharacterBody self, RecalculateStatsAPI.StatHookEventArgs args)
         {
-            orig(self);
-
             if (self)
             {
                 if (self.HasBuff(Modules.Buffs.armorBuff))
                 {
-                    self.armor += 100f;
+                    args.armorAdd += 100f;
                 }
 
                 if (self.HasBuff(Modules.Buffs.acolyteBeastSummonBuff))
                 {
-                    self.armor += 10f;
-                    self.baseDamage += 2f;
-                    self.baseMaxHealth += 50f;
+                    args.armorAdd += 10f;
+                    args.baseDamageAdd += 2f;
+                    args.baseHealthAdd += 50f;
                 }
 
                 if (self.HasBuff(Modules.Buffs.acolyteFrenzyBuff))
                 {
-                    self.attackSpeed = self.attackSpeed * 2f;
-                    self.moveSpeed = self.moveSpeed * 2f;
-                    self.damage = self.damage * 1.5f;
+                    args.attackSpeedTotalMult *= 2f;
+                    args.moveSpeedTotalMult *= 2f;
+                    args.damageTotalMult *= 1.5f;
                 }
             }
         }

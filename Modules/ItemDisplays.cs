@@ -1,6 +1,8 @@
 ﻿using RoR2;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace ShamanMod.Modules
 {
@@ -40,6 +42,15 @@ namespace ShamanMod.Modules
                 for (int j = 0; j < rules.Length; j++)
                 {
                     GameObject followerPrefab = rules[j].followerPrefab;
+                    var address = rules[j].followerPrefabAddress;
+                    if (!followerPrefab && address != null && address.RuntimeKeyIsValid())
+                    {
+                        var handle = Addressables.LoadAssetAsync<GameObject>(address.RuntimeKey);
+                        followerPrefab = handle.WaitForCompletion();
+                        if (handle.Status != AsyncOperationStatus.Succeeded)
+                            Addressables.Release(handle);
+                    }
+
                     if (followerPrefab)
                     {
                         string name = followerPrefab.name;
@@ -58,15 +69,18 @@ namespace ShamanMod.Modules
 
         private static void AddCustomLightningArm()
         {
-            #region IgnoreThisAndRunAway
-            //seriously you don't need this
-            //I see you're still here, well if you do need this here's what you do
-            //but again you don't need this
-            //capacitor is hardcoded to track your "UpperArmR", "LowerArmR", and "HandR" bones.
-            //this is for having the lightning on custom bones in your childlocator
+            // The default display expects the vanilla right-arm bones.
+            if (!itemDisplayPrefabs.TryGetValue("displaylightningarmright", out GameObject original))
+            {
+                Log.Warning("Royal Capacitor display was unavailable.");
+                return;
+            }
 
-            GameObject display = R2API.PrefabAPI.InstantiateClone(itemDisplayPrefabs["DisplayLightningArmRight".ToLowerInvariant()], "DisplayLightningArmCustom", false);
+            var sourceMatcher = original.GetComponent<LimbMatcher>();
+            if (!sourceMatcher || sourceMatcher.limbPairs == null || sourceMatcher.limbPairs.Length < 3)
+                return;
 
+            GameObject display = R2API.PrefabAPI.InstantiateClone(original, "DisplayLightningArmCustom", false);
             LimbMatcher limbMatcher = display.GetComponent<LimbMatcher>();
 
             limbMatcher.limbPairs[0].targetChildLimb = "LightningArm1";
@@ -75,8 +89,9 @@ namespace ShamanMod.Modules
 
             string key = "DisplayLightningArmCustom".ToLowerInvariant();
             itemDisplayPrefabs[key] = display;
-            #endregion
         }
+
+        public static bool HasCustomLightningArm => itemDisplayPrefabs.ContainsKey("displaylightningarmcustom");
 
         public static GameObject LoadDisplay(string name)
         {

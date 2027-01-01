@@ -11,6 +11,9 @@ namespace ShamanMod.Modules
 
     internal static class Skills
     {
+        private static readonly System.Reflection.FieldInfo SkillFamilyField =
+            HarmonyLib.AccessTools.Field(typeof(GenericSkill), "_skillFamily");
+
         #region genericskills
         public static void CreateSkillFamilies(GameObject targetPrefab, bool destroyExisting = true)
         {
@@ -71,7 +74,7 @@ namespace ShamanMod.Modules
             (newFamily as ScriptableObject).name = targetPrefab.name + familyName + "Family";
             newFamily.variants = new SkillFamily.Variant[0];
 
-            skill._skillFamily = newFamily;
+            SkillFamilyField.SetValue(skill, newFamily);
 
             ShamanMod.Modules.Content.AddSkillFamily(newFamily);
             return skill;

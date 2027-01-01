@@ -247,14 +247,11 @@ namespace ShamanMod.Modules
 
         private static void AddNewEffectDef(GameObject effectPrefab, string soundName)
         {
-            EffectDef newEffectDef = new EffectDef();
-            newEffectDef.prefab = effectPrefab;
-            newEffectDef.prefabEffectComponent = effectPrefab.GetComponent<EffectComponent>();
-            newEffectDef.prefabName = effectPrefab.name;
-            newEffectDef.prefabVfxAttributes = effectPrefab.GetComponent<VFXAttributes>();
-            newEffectDef.spawnSoundEventName = soundName;
+            var effectComponent = effectPrefab.GetComponent<EffectComponent>();
+            if (effectComponent)
+                effectComponent.soundName = soundName;
 
-            Modules.Content.AddEffectDef(newEffectDef);
+            Modules.Content.AddEffectDef(new EffectDef(effectPrefab));
         }
     }
 }

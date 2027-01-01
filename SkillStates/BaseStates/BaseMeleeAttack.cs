@@ -54,7 +54,6 @@ namespace ShamanMod.SkillStates.BaseStates
             this.hasFired = false;
             this.animator = base.GetModelAnimator();
             base.StartAimMode(0.5f + this.duration, false);
-            base.characterBody.outOfCombatStopwatch = 0f;
             this.animator.SetBool("attacking", true);
 
             HitBoxGroup hitBoxGroup = null;

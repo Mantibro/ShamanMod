@@ -58,7 +58,7 @@ namespace ShamanMod.SkillStates
             return InterruptPriority.PrioritySkill;
         }
 
-        public override void PlayAnimation(float duration)
+        protected override void PlayAnimation(float duration)
         {
 
             if (base.GetModelAnimator())
