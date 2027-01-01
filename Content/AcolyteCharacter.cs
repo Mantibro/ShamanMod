@@ -21,7 +21,7 @@ namespace ShamanMod.Modules.Characters
         {
             armor = 0f,
             armorGrowth = 0f,
-            bodyName = "AcolyteBody",
+            bodyName = "ShamanAcolyteBody",
             bodyNameToken = ACOLYTE_PREFIX + "NAME",
             subtitleNameToken = ShamanPlugin.DEVELOPER_PREFIX + "_ACOLYTE_SUBTITLE",
             bodyNameToClone = "Lemurian",

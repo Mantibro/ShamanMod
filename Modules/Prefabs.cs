@@ -59,7 +59,7 @@ namespace ShamanMod.Modules {
             bodyComponent.portraitIcon = bodyInfo.characterPortrait;
             bodyComponent.bodyColor = bodyInfo.bodyColor;
 
-            bodyComponent._defaultCrosshairPrefab = bodyInfo.crosshair;
+            bodyComponent.defaultCrosshairPrefab = bodyInfo.crosshair;
             bodyComponent.hideCrosshair = false;
             bodyComponent.preferredPodPrefab = bodyInfo.podPrefab;
             

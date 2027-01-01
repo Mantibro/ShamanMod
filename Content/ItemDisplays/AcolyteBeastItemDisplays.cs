@@ -805,14 +805,17 @@ namespace ShamanMod.Modules.Characters
                                                                        new Vector3(-0.007F, 2.693F, -1.341F),
                                                                        new Vector3(14.53486F, 0.70464F, 359.3376F),
                                                                        new Vector3(0.32F, 0.32F, 0.32F)));
-            itemDisplayRules.Add(ItemDisplays.CreateDisplayRuleGroupWithRules(RoR2Content.Equipment.Lightning,
-                ItemDisplays.CreateDisplayRule("DisplayLightningArmCustom",
-                                               "UpperArmR",
-                                                                       new Vector3(-0.811F, 0.758F, 0.145F),
-                                                                       new Vector3(282.4129F, 2.43764F, 149.6336F),
-                                                                       new Vector3(0.831F, 0.831F, 0.831F)),
-                ItemDisplays.CreateLimbMaskDisplayRule(LimbFlags.RightArm)
-                ));
+            if (ItemDisplays.HasCustomLightningArm)
+            {
+                itemDisplayRules.Add(ItemDisplays.CreateDisplayRuleGroupWithRules(RoR2Content.Equipment.Lightning,
+                    ItemDisplays.CreateDisplayRule("DisplayLightningArmCustom",
+                                                   "UpperArmR",
+                                                                           new Vector3(-0.811F, 0.758F, 0.145F),
+                                                                           new Vector3(282.4129F, 2.43764F, 149.6336F),
+                                                                           new Vector3(0.831F, 0.831F, 0.831F)),
+                    ItemDisplays.CreateLimbMaskDisplayRule(LimbFlags.RightArm)
+                    ));
+            }
 
             itemDisplayRules.Add(ItemDisplays.CreateGenericDisplayRule(RoR2Content.Equipment.Meteor, "DisplayMeteor",
                                                                       "Root",
